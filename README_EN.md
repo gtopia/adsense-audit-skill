@@ -9,7 +9,7 @@
   Turning a vague "policy violation" into 73 concrete, evidence-backed, actionable items
 </p>
 
-[![skills.sh](https://img.shields.io/badge/skills.sh-adsense--audit--skill-green)](https://skills.sh/gtopia/adsense-audit-skill/adsense-audit-skill)
+[![skills.sh](https://skills.sh/b/gtopia/adsense-audit-skill)](https://skills.sh/gtopia/adsense-audit-skill)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Standard-green)](https://agentskills.io)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
