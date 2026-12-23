@@ -45,20 +45,20 @@ AdSense 驳回通常只给一句「低价值内容」或「不符合政策」，
 
 ### 1. 安装为 Agent Skill
 
-把整个仓库目录（或发布的 `.skill` 包）放到你的 Skill 目录，例如：
+把整个仓库目录复制到所用 Agent 运行时的技能目录。以 Codex 为例（用户级或项目级二选一）：
 
 ```bash
-# WorkBuddy
-cp -R adsense-audit-skill ~/.workbuddy/skills/
+# 用户级技能（全局可用）
+cp -R adsense-audit-skill ~/.agents/skills/
 
-# Claude Code / Codex / Cursor 等兼容 Agent Skills 的运行时
-# 将本目录放入对应 runtime 的 skills 目录即可
+# 或项目级技能（随仓库共享给团队）
+cp -R adsense-audit-skill .agents/skills/
 ```
 
-之后用自然语言触发：
+重启 Codex 使新技能生效。之后可显式调用 `$adsense-audit-skill`，或直接用自然语言触发：
 
-> 我的站 example.com 准备申请 AdSense，帮我做一次过审预检。  
-> 申请被拒了，理由只有「低价值内容」，帮我定位是哪几项没过，并给整改顺序。
+> $adsense-audit-skill 我的站 example.com 准备申请 AdSense，帮我做一次过审预检。  
+> $adsense-audit-skill 申请被拒了，理由只有「低价值内容」，帮我定位是哪几项没过，并给整改顺序。
 
 `description` 采用窄触发设计：只在 AdSense 预检 / 过审 / 被拒 / `ads.txt` / 能否挂广告等场景激活，不在一般 SEO、建站或编程问题上自动触发。
 

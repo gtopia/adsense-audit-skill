@@ -47,20 +47,20 @@ What you get:
 
 ### 1. Install as an Agent Skill
 
-Copy this repository (or a packaged `.skill` archive) into your skills directory:
+Copy this repository into your Agent runtime's skills directory. Taking Codex as an example (user-wide or repo-scoped):
 
 ```bash
-# WorkBuddy
-cp -R adsense-audit-skill ~/.workbuddy/skills/
+# User-wide skills
+cp -R adsense-audit-skill ~/.agents/skills/
 
-# Claude Code / Codex / Cursor and other Agent Skills-compatible runtimes
-# Place this directory in the runtime's skills directory
+# Or repo-scoped skills (share with the team via version control)
+cp -R adsense-audit-skill .agents/skills/
 ```
 
-Then trigger it in natural language:
+Restart Codex to pick up the new skill. Then invoke it explicitly with `$adsense-audit-skill` or trigger it in natural language:
 
-> Pre-check my site example.com before applying for AdSense.  
-> My AdSense application was rejected for "low-value content" — find which checks failed and give me a fix order.
+> $adsense-audit-skill Pre-check my site example.com before applying for AdSense.  
+> $adsense-audit-skill My application was rejected for "low-value content" — find which checks failed and give me a fix order.
 
 The `description` uses narrow triggering: it activates on AdSense pre-check / approval / rejection / `ads.txt` / ad-readiness questions, and stays quiet on generic SEO, web-building, or programming tasks.
 
