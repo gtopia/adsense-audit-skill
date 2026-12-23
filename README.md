@@ -36,7 +36,7 @@ AdSense 驳回通常只给一句「低价值内容」或「不符合政策」，
 |---|---|
 | **73 项单一事实源** | `references/adsense-requirements.md` 定义九大类 73 个唯一 `ADS-*` ID，脚本与报告共用，出厂门禁校验无遗漏无重复 |
 | **零依赖规则引擎** | `scripts/audit_site.py` 仅用 Python 标准库，实测首页可达性、跳转链、`robots.txt`（含 `Mediapartners-Google`）、`ads.txt`、`sitemap.xml`、信任页、隐私披露点、抽样页词数与占位内容 |
-| **AI 证据包交接** | `--ai-bundle` 输出抽样正文与待判 `mode=ai` 项；宿主代理按政策逐项判读并附证据，证据不足不定罪 |
+| **AI 证据包交接** | `--ai-bundle` 输出抽样正文与待判 `mode=ai` 项；Agent 按政策逐项判读并附证据，证据不足不定罪 |
 | **驳回原因映射** | 把「低价值内容」「内容不足」「网站无法访问」等笼统话术映射到具体检查项，给出 B→H→M 整改顺序 |
 | **复检对比** | `--compare previous.json` 输出 `fixed/still/fresh/unsure`，只处理未修好与新增项 |
 | **内部体检分** | 14 项 130 分制快速分档，含原创文章数 ≥25、运行 ≥30 天、三必备页、复制占比 ≤10%、篇均 ≥800 词等经验线（非官方门槛） |
@@ -87,7 +87,7 @@ python3 scripts/audit_site.py --site example.com \
 | `--site` | 域名或首页 URL，任意内页输入都会归一到首页域名 |
 | `--output` | 完整 73 项报告 JSON 路径 |
 | `--markdown` | 人类可读 Markdown 报告路径 |
-| `--ai-bundle` | 导出 `mode=ai` 项与抽样页正文，供代理按政策判读 |
+| `--ai-bundle` | 导出 `mode=ai` 项与抽样页正文，供 Agent 按政策判读 |
 | `--compare` | 上次报告 JSON，生成复检 diff |
 | `--sample-limit` | 内容页抽样数量（默认 5） |
 | `--timeout` | 单次请求超时秒数（默认 12） |
@@ -155,7 +155,7 @@ python3 scripts/audit_site.py --site http://127.0.0.1:8766 --output /tmp/good.js
 
 - 不提供绕过审核的方法，不代提交申请、不改线上页面、不登录后台。
 - 规则引擎只发 GET 请求，不做 JS 渲染、不测点击弹窗/表单交互，也不验证 POST-only 页面；内容默认抽样 5 页。
-- AI 政策审由宿主代理按证据包完成，结论可能随模型波动；复检进度以规则实测项为准。
+- AI 政策审由 Agent 按证据包完成，结论可能随模型波动；复检进度以规则实测项为准。
 - 体检分、篇均字数、文章数等阈值是行业经验内部口径，不是 Google 官方公开门槛。
 - 本工具不保证过审，也不预测账号处置；最终判定权在 Google。
 

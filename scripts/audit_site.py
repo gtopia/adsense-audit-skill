@@ -10,7 +10,7 @@ AdSense 过审预检 · 规则引擎（Python 标准库实现，无需安装依�
 设计要点:
 - 73 项清单从 references/adsense-requirements.md 解析，保证检查表完整性与单一事实源。
 - 规则引擎只判客观可验证项；语义项(mode=ai)与站长/后台项(mode=owner)如实标 unknown，
-  并输出 --ai-bundle 供代理按政策原文完成 AI 审核，绝不把 unknown 伪装成 pass。
+  并输出 --ai-bundle 供 Agent 按政策原文完成 AI 审核，绝不把 unknown 伪装成 pass。
 - 不绕过审核、不修改线上内容、不连接任何平台后台。
 """
 

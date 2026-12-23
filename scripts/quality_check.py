@@ -116,7 +116,7 @@ def main():
         if name != ROOT.name:
             rep.add(WARN, "name", f"name={name}，目录名={ROOT.name}", "建议与目录名保持一致")
         if len(desc) > DESC_HARD:
-            rep.add(BAD, "description", f"{len(desc)} 字，超过宿主上限", "压到 300 字内")
+            rep.add(BAD, "description", f"{len(desc)} 字，超过运行时上限", "压到 300 字内")
         elif len(desc) > DESC_SOFT:
             rep.add(WARN, "description", f"{len(desc)} 字，建议 300 字内", "删掉长尾关键词")
         else:

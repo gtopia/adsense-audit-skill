@@ -47,6 +47,7 @@ metadata:
 - **出处**：本 skill `scripts/audit_site.py` 的八步流水线实现；Google 官方爬虫排查文档 https://support.google.com/adsense/answer/2381908?hl=en （2026-12）。
 
 ### 3 · 再把「读懂内容才能判」的项交给 AI
+> 下文「Agent」指运行本 Skill 的 AI 代理。
 - **什么时候**：规则引擎产出 `--ai-bundle` 之后。
 - **我会做**：逐项读 `bundle.json` 里的抽样页正文，对照 `references/adsense-requirements.md` 判 `mode=ai` 的项（原创性、转载依赖、关键词堆砌、误导导航、G 域 16 类违禁、H 域 8 类受限）。每条给 `evidence`（URL + 原文片段）与 `fix`；证据不足标 `unknown`，不凭空定罪，也不把多项合并成一句「未发现违规」。把结果写回报告 JSON 并重算 counts/decision/Completeness Check。
 - **出处**：Google 官方 AdSense 计划政策 https://support.google.com/adsense/answer/48182?hl=en 与发布商限制 https://support.google.com/adsense/answer/10437795?hl=en ；本 skill 73 项完整性门禁（2026-12）。
@@ -168,7 +169,7 @@ metadata:
 这个 Skill 的局限：
 - 规则引擎只发 GET 请求，不做 JS 渲染、不测点击弹窗/表单交互，也不验证 POST-only 页面。
 - 内容抽样默认 5 页，不能覆盖全站；完整保护名单与流量数据必须以 GSC 为准。
-- 不调用任何第三方付费 API，AI 政策审由宿主代理按证据包完成，结论可能随模型波动。
+- 不调用任何第三方付费 API，AI 政策审由 Agent 按证据包完成，结论可能随模型波动。
 - 体检分、阈值（≥25 篇 / ≥800 词 / ≥30 天）为行业经验内部口径，不是 Google 官方公开门槛。
 
 申报：

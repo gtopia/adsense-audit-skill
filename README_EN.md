@@ -38,7 +38,7 @@ What you get:
 |---|---|
 | **73-item single source of truth** | `references/adsense-requirements.md` defines 73 unique `ADS-*` IDs in nine categories; used by both the script and the report, with a completeness gate |
 | **Zero-dependency rule engine** | `scripts/audit_site.py` uses only the Python standard library to check homepage reachability, redirect chains, `robots.txt` (including `Mediapartners-Google`), `ads.txt`, `sitemap.xml`, trust pages, privacy disclosures, sampled word counts, and placeholder text |
-| **AI evidence bundle** | `--ai-bundle` exports sampled page text and pending `mode=ai` items so the host agent can judge them against policy with cited evidence; insufficient evidence stays `unknown` |
+| **AI evidence bundle** | `--ai-bundle` exports sampled page text and pending `mode=ai` items so the Agent can judge them against policy with cited evidence; insufficient evidence stays `unknown` |
 | **Rejection-reason mapping** | Maps generic rejection messages ("low-value content", "insufficient content", "site unavailable") to specific checks with a B → H → M remediation order |
 | **Re-audit diff** | `--compare previous.json` reports `fixed / still / fresh / unsure` so you only work on what is unresolved or newly introduced |
 | **Internal health score** | A 14-item, 130-point quick triage including experience-derived lines such as ≥25 original articles, ≥30 days online, three required trust pages, ≤10% copied content, ≥800 words per article (not official Google thresholds) |
@@ -89,7 +89,7 @@ Common flags:
 | `--site` | Domain or homepage URL; any inner-page input is normalized to the homepage domain |
 | `--output` | Path to the full 73-item JSON report |
 | `--markdown` | Path to the human-readable Markdown report |
-| `--ai-bundle` | Export `mode=ai` items plus sampled page text for policy review by the host agent |
+| `--ai-bundle` | Export `mode=ai` items plus sampled page text for policy review by the Agent |
 | `--compare` | Previous report JSON for re-audit diff |
 | `--sample-limit` | Number of sampled content pages (default 5) |
 | `--timeout` | Per-request timeout in seconds (default 12) |
@@ -157,7 +157,7 @@ Policies can change; if official documentation conflicts with this repository, G
 
 - No methods for circumventing review; no submitting applications, editing live pages, or accessing dashboards on your behalf.
 - The rule engine issues GET requests only — no JS rendering, no click/popup/form interaction tests, no POST-only endpoints; content sampling defaults to 5 pages.
-- AI policy review is performed by the host agent from the evidence bundle and may vary across models or runs; use rule-verified items to track deterministic progress.
+- AI policy review is performed by the Agent from the evidence bundle and may vary across models or runs; use rule-verified items to track deterministic progress.
 - Health scores, word-count lines, and article-count lines are internal industry heuristics, not published Google thresholds.
 - This tool neither guarantees approval nor predicts account enforcement. Google has the final say.
 
