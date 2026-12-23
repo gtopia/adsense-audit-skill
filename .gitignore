@@ -27,3 +27,5 @@ bundle.json
 
 # WorkBuddy local session data
 .workbuddy/
+
+tmp/
