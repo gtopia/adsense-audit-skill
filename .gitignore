@@ -27,6 +27,5 @@ bundle.json
 
 # Local-only data (session state, temporary backups)
 .workbuddy/
-/tmp/
 
 tmp/
