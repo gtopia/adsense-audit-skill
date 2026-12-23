@@ -176,4 +176,4 @@ Issues and PRs are welcome — please read [CONTRIBUTING.md](CONTRIBUTING.md) fi
 
 ## License
 
-[MIT](LICENSE) © 2026 Alan(https://github.com/gtopia)
+[MIT](LICENSE) © 2026 秋池(https://github.com/gtopia)
