@@ -165,4 +165,4 @@ python3 scripts/audit_site.py --site http://127.0.0.1:8766 --output /tmp/good.js
 
 ## 许可
 
-[MIT](LICENSE) © 2026 adsense-audit-skill contributors
+[MIT](LICENSE) © 2026 Alan(https://github.com/gtopia)

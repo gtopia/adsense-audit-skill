@@ -167,4 +167,4 @@ Issues and PRs are welcome — please read [CONTRIBUTING.md](CONTRIBUTING.md) fi
 
 ## License
 
-[MIT](LICENSE) © 2026 adsense-audit-skill contributors
+[MIT](LICENSE) © 2026 Alan(https://github.com/gtopia)
