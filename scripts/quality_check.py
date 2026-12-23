@@ -77,6 +77,12 @@ def has_source(text):
     return bool(re.search(r"——|—\s*\S|出处|https?://|《[^》]+》|\b(19|20)\d{2}\b", text))
 
 
+def is_local_hidden(path):
+    """排除 .git、本地工具数据与本地临时备份目录 tmp/，但保留 .github 工作流文件。"""
+    parts = path.parts
+    return "tmp" in parts or any(p.startswith(".") and p != ".github" for p in parts)
+
+
 class Report:
     def __init__(self):
         self.rows = []
@@ -139,7 +145,7 @@ def main():
 
     hits = []
     for f in ROOT.rglob("*.md"):
-        if {".git", ".workbuddy"}.intersection(f.parts):
+        if is_local_hidden(f.relative_to(ROOT)):
             continue
         for i, line in enumerate(f.read_text(encoding="utf-8", errors="replace").split("\n"), 1):
             if ABS_PATH.search(line):
@@ -286,10 +292,9 @@ def main():
     ]
     banned_rx = re.compile("|".join(re.escape(b) for b in banned), re.I)
     allowed_ext = {".md", ".py", ".json", ".yml", ".yaml", ".txt", ".html", ".xml"}
-    skip_parts = {".git", ".workbuddy", "__pycache__"}
     leaks = []
     for f in sorted(ROOT.rglob("*")):
-        if not f.is_file() or skip_parts.intersection(f.parts):
+        if not f.is_file() or is_local_hidden(f.relative_to(ROOT)) or "__pycache__" in f.parts:
             continue
         if f.suffix.lower() not in allowed_ext and f.name not in ("LICENSE", ".gitignore"):
             continue

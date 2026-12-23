@@ -25,7 +25,8 @@ bundle.json
 *.swp
 *.swo
 
-# WorkBuddy local session data
+# Local-only data (session state, temporary backups)
 .workbuddy/
+/tmp/
 
 tmp/
