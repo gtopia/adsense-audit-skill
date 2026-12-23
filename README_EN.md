@@ -131,11 +131,11 @@ adsense-audit-skill/
 # 1. Check required files, 73-item completeness, and public information hygiene
 python3 scripts/quality_check.py
 
-# 2. Generate two local fixture sites (compliant / thin)
-python3 examples/make_fixtures.py http://127.0.0.1:8766
+# 2. Generate two local fixture sites (compliant / thin) in a temp dir to avoid modifying repo fixtures
+python3 examples/make_fixtures.py --out /tmp/adsense-fixtures http://127.0.0.1:8766
 
-# 3. Serve each fixture root and run the rule engine
-cd examples/sample-site && python3 -m http.server 8766 --bind 127.0.0.1
+# 3. Serve the fixture root and run the rule engine
+cd /tmp/adsense-fixtures/sample-site && python3 -m http.server 8766 --bind 127.0.0.1
 python3 scripts/audit_site.py --site http://127.0.0.1:8766 --output /tmp/good.json --markdown /tmp/good.md
 ```
 

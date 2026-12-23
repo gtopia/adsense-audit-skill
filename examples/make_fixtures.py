@@ -3,11 +3,12 @@
 用于离线验证 scripts/audit_site.py 的 pass/fail 判定，不联网、不触碰线上站点。
 """
 
-import sys
+import argparse
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-SITE_BASE = sys.argv[1].rstrip("/") if len(sys.argv) > 1 else "https://example.com"
+OUT = BASE
+SITE_BASE = "https://example.com"
 
 
 def words(text, n):
@@ -27,7 +28,7 @@ def page(title, body, nav=True, footer=True, lang="en"):
 
 
 def make_good():
-    root = BASE / "sample-site"
+    root = OUT / "sample-site"
     (root / "articles").mkdir(parents=True, exist_ok=True)
     para = (
         "<p>We measured three different setups across 120 days and recorded the exact "
@@ -76,7 +77,7 @@ def make_good():
 
 
 def make_thin():
-    root = BASE / "thin-site"
+    root = OUT / "thin-site"
     root.mkdir(parents=True, exist_ok=True)
     (root / "index.html").write_text(
         page("My New Site", "<p>Coming soon! Under construction. Lorem ipsum dolor sit amet. Placeholder content TODO.</p>", nav=False, footer=False, lang=""),
@@ -88,6 +89,14 @@ def make_thin():
 
 
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description="生成合规站与薄站两个本地测试样例")
+    ap.add_argument("site_base", nargs="?", default="https://example.com",
+                    help="样例站点 URL 基址，写入 robots.txt / sitemap.xml")
+    ap.add_argument("--out", default=str(BASE),
+                    help="输出目录（默认写入脚本所在 examples/ 目录；测试时可指向临时目录避免改动仓库样例）")
+    args = ap.parse_args()
+    OUT = Path(args.out)
+    SITE_BASE = args.site_base.rstrip("/")
     make_good()
     make_thin()
-    print("fixtures ready:", BASE / "sample-site", BASE / "thin-site")
+    print("fixtures ready:", OUT / "sample-site", OUT / "thin-site")

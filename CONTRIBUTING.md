@@ -22,12 +22,12 @@ python3 scripts/quality_check.py
 ## 端到端验证
 
 ```bash
-# 生成合规站与薄站样例
-python3 examples/make_fixtures.py http://127.0.0.1:8766
+# 生成合规站与薄站样例到临时目录（不改动仓库内样例文件）
+python3 examples/make_fixtures.py --out /tmp/adsense-fixtures http://127.0.0.1:8766
 
-# 分别在 examples/sample-site 与 examples/thin-site 根目录起静态服务
-cd examples/sample-site && python3 -m http.server 8766 --bind 127.0.0.1
-cd examples/thin-site && python3 -m http.server 8767 --bind 127.0.0.1
+# 分别在两个样例根目录起静态服务
+cd /tmp/adsense-fixtures/sample-site && python3 -m http.server 8766 --bind 127.0.0.1
+cd /tmp/adsense-fixtures/thin-site && python3 -m http.server 8767 --bind 127.0.0.1
 
 # 运行规则引擎（在仓库根目录）
 python3 scripts/audit_site.py --site http://127.0.0.1:8766 --output /tmp/good.json --markdown /tmp/good.md

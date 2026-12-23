@@ -129,11 +129,11 @@ adsense-audit-skill/
 # 1. 必备件、73 项完整性与公开信息检查
 python3 scripts/quality_check.py
 
-# 2. 生成两个本地样例站（合规站 / 薄站）
-python3 examples/make_fixtures.py http://127.0.0.1:8766
+# 2. 生成两个本地样例站（合规站 / 薄站）到临时目录，避免改动仓库内样例
+python3 examples/make_fixtures.py --out /tmp/adsense-fixtures http://127.0.0.1:8766
 
-# 3. 分别在两个样例站根目录启动静态服务并运行规则引擎
-cd examples/sample-site && python3 -m http.server 8766 --bind 127.0.0.1
+# 3. 启动静态服务并运行规则引擎
+cd /tmp/adsense-fixtures/sample-site && python3 -m http.server 8766 --bind 127.0.0.1
 python3 scripts/audit_site.py --site http://127.0.0.1:8766 --output /tmp/good.json --markdown /tmp/good.md
 ```
 

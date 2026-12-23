@@ -21,12 +21,12 @@ jobs:
         run: python3 scripts/quality_check.py
 
       - name: Generate fixtures
-        run: python3 examples/make_fixtures.py http://127.0.0.1:8766
+        run: python3 examples/make_fixtures.py --out /tmp/adsense-fixtures http://127.0.0.1:8766
 
       - name: Start local fixture servers
         run: |
-          (cd examples/sample-site && python3 -m http.server 8766 --bind 127.0.0.1) &
-          (cd examples/thin-site && python3 -m http.server 8767 --bind 127.0.0.1) &
+          (cd /tmp/adsense-fixtures/sample-site && python3 -m http.server 8766 --bind 127.0.0.1) &
+          (cd /tmp/adsense-fixtures/thin-site && python3 -m http.server 8767 --bind 127.0.0.1) &
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:8766/ >/dev/null && curl -fsS http://127.0.0.1:8767/ >/dev/null; then
               exit 0
