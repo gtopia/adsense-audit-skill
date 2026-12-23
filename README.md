@@ -9,6 +9,7 @@
   把模糊的「不符合政策」拆成 73 条带证据、带修复动作的具体条目
 </p>
 
+[![skills.sh](https://skills.sh/b/gtopia/adsense-audit-skill)](https://skills.sh/gtopia/adsense-audit-skill)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Standard-green)](https://agentskills.io)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
@@ -44,6 +45,14 @@ AdSense 驳回通常只给一句「低价值内容」或「不符合政策」，
 ## 快速开始
 
 ### 1. 安装为 Agent Skill
+
+**方式一：用 `skills` CLI 安装（推荐）**
+
+```bash
+npx skills add https://github.com/gtopia/adsense-audit-skill --skill adsense-audit-skill
+```
+
+**方式二：手动复制到技能目录**
 
 把整个仓库目录复制到所用 Agent 运行时的技能目录。以 Codex 为例（用户级或项目级二选一）：
 

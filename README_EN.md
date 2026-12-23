@@ -9,6 +9,7 @@
   Turning a vague "policy violation" into 73 concrete, evidence-backed, actionable items
 </p>
 
+[![skills.sh](https://skills.sh/b/gtopia/adsense-audit-skill)](https://skills.sh/gtopia/adsense-audit-skill)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Standard-green)](https://agentskills.io)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
@@ -46,6 +47,14 @@ What you get:
 ## Quick start
 
 ### 1. Install as an Agent Skill
+
+**Option 1: Install via the `skills` CLI (recommended)**
+
+```bash
+npx skills add https://github.com/gtopia/adsense-audit-skill --skill adsense-audit-skill
+```
+
+**Option 2: Copy into a skills directory manually**
 
 Copy this repository into your Agent runtime's skills directory. Taking Codex as an example (user-wide or repo-scoped):
 
