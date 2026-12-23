@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Quality check
+        run: python3 scripts/quality_check.py
+
+      - name: Generate fixtures
+        run: python3 examples/make_fixtures.py http://127.0.0.1:8766
+
+      - name: Start local fixture servers
+        run: |
+          (cd examples/sample-site && python3 -m http.server 8766 --bind 127.0.0.1) &
+          (cd examples/thin-site && python3 -m http.server 8767 --bind 127.0.0.1) &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8766/ >/dev/null && curl -fsS http://127.0.0.1:8767/ >/dev/null; then
+              exit 0
+            fi
+            sleep 0.2
+          done
+          echo "fixture servers failed to start" >&2
+          exit 1
+
+      - name: Run rule engine on fixtures
+        run: |
+          python3 scripts/audit_site.py --site http://127.0.0.1:8766 --output /tmp/good.json --markdown /tmp/good.md
+          python3 scripts/audit_site.py --site http://127.0.0.1:8767 --output /tmp/thin.json --markdown /tmp/thin.md
+          python3 scripts/audit_site.py --site http://127.0.0.1:8766 --compare /tmp/thin.json --output /tmp/good2.json
+          python3 - <<'PY'
+          import json
+          good = json.load(open('/tmp/good.json', encoding='utf-8'))
+          thin = json.load(open('/tmp/thin.json', encoding='utf-8'))
+          recheck = json.load(open('/tmp/good2.json', encoding='utf-8'))
+          for tag, r in (('good', good), ('thin', thin), ('recheck', recheck)):
+              assert len(r['items']) == 73, f"{tag}: expected 73 items, got {len(r['items'])}"
+          assert good['decision'] == 'ready', f"good: {good['decision']}"
+          assert thin['decision'] == 'not_ready', f"thin: {thin['decision']}"
+          assert len(recheck['diff']['fixed']) > 0, "recheck diff should report fixed items"
+          print('fixture assertions passed')
+          PY
