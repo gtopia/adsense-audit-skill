@@ -1,4 +1,4 @@
-<p align="right"><a href="README.md"><b>中文 →</b></a> · <b>English</b></p>
+<p align="right">🌐 <a href="README.md"><b>中文 →</b></a> · <b>English</b></p>
 
 <div align="center">
 
