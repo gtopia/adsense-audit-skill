@@ -1,4 +1,4 @@
-<p align="right">🌐 <b>中文</b> · <a href="README_EN.md"><b>English →</b></a></p>
+<p align="right">🌐 <b>简体中文</b> · <a href="README_EN.md"><b>English →</b></a></p>
 
 <div align="center">
 
