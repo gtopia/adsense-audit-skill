@@ -126,12 +126,15 @@ adsense-audit-skill/
 │   └── usage-prompts.md          # Invocation templates
 ├── scripts/
 │   ├── audit_site.py             # Zero-dependency rule engine
-│   └── quality_check.py          # Required files, 73-item completeness, and hygiene checks
+│   ├── quality_check.py          # Required files, 73-item completeness, and hygiene checks
+│   └── generate_release_notes.py # Generates release notes from commits
 ├── examples/
 │   ├── make_fixtures.py          # Generates a compliant site and a thin site
 │   ├── sample-site/              # Compliant fixture
 │   └── thin-site/                # Thin-site fixture
-└── .github/workflows/ci.yml      # CI: quality check + fixture end-to-end run
+└── .github/workflows/
+    ├── ci.yml                    # CI: quality check + fixture end-to-end run
+    └── release.yml               # Tag push: validate version, generate & publish release notes
 ```
 
 ## Local verification

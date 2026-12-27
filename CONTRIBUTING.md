@@ -54,3 +54,25 @@ python3 scripts/audit_site.py --site http://127.0.0.1:8766 --compare /tmp/thin.j
 - [ ] 新规则在样例站或你自建的本地测试站上验证过
 - [ ] 改动了中文文档时，同步更新 `README_EN.md` 对应段落
 - [ ] 所有政策引用指向 Google 官方页面，内部口径明确标注为「内部口径」
+
+## 提交信息与发布
+
+`commit subject` 直接用于 GitHub Release Notes 的分类与生成（详见 `scripts/generate_release_notes.py`）。推荐用动词开头、一句话说清改了什么：
+
+- 可选 Conventional Commits 前缀：`feat:` / `fix:` / `docs:` / `perf:` / `refactor:` / `ci:` / `chore:` / `test:`
+- 也支持中英文自然语言，例如 `Update .gitignore`、`新增 ADS-CONT-01 检查项`、`修复复检 diff 误报`
+- 发布说明按「新增能力 / 规则与检查项 / 问题修复 / 改进与统一 / 文档 / 质量与工程 / 其他变更」分组，并附 `CHANGELOG.md` 中对应版本的亮点段落；`Initial commit` 与成对 Revert 会被剔除
+
+本地预览某个标签的发布说明：
+
+```bash
+python3 scripts/generate_release_notes.py --tag v1.0.0 --ref HEAD
+python3 scripts/generate_release_notes.py --self-test
+```
+
+发布流程（无需 npm / 第三方依赖）：
+
+1. 更新 `SKILL.md` frontmatter 的 `version` 与 `CHANGELOG.md` 的版本条目，提交至 `main`。
+2. 打稳定 semver 标签并推送：`git tag v1.0.0 && git push origin v1.0.0`。
+3. `release.yml` 校验标签版本与 `SKILL.md` 一致、标签提交在 `main` 上并通过机检，然后自动生成/发布 GitHub Release。
+4. 需要刷新已有标签的发布说明时，可在 Actions 手动触发 `Release` 并填写 `tag`；已人工改写（不含自动生成标记）的 Release 不会被覆盖。

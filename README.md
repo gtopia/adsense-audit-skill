@@ -124,12 +124,15 @@ adsense-audit-skill/
 │   └── usage-prompts.md          # 调用模板
 ├── scripts/
 │   ├── audit_site.py             # 零依赖规则引擎
-│   └── quality_check.py          # 必备件、73 项完整性与公开信息机检
+│   ├── quality_check.py          # 必备件、73 项完整性与公开信息机检
+│   └── generate_release_notes.py # 按 commit 生成 Release Notes
 ├── examples/
 │   ├── make_fixtures.py          # 生成合规站 / 薄站两个本地测试样例
 │   ├── sample-site/              # 合规样例站
 │   └── thin-site/                # 薄站样例
-└── .github/workflows/ci.yml      # CI：机检 + 样例站端到端验证
+└── .github/workflows/
+    ├── ci.yml                    # CI：机检 + 样例站端到端验证
+    └── release.yml               # 标签触发：校验版本、生成并发布 Release Notes
 ```
 
 ## 本地验证
