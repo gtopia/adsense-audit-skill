@@ -60,7 +60,7 @@ jobs:
           import re
           from pathlib import Path
           fm = Path('SKILL.md').read_text(encoding='utf-8').split('---', 2)[1]
-          m = re.search(r'^version:\s*"?([^"\s]+)"?', fm, re.M)
+          m = re.search(r'^\s*version:\s*"?([^"\s]+)"?', fm, re.M)
           assert m, 'SKILL.md frontmatter has no version'
           print(m.group(1))
           PY
